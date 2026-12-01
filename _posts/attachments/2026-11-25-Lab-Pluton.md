@@ -363,6 +363,7 @@ curl -s -X POST http://176.16.180.245:5000/api/mcp/analyze \
   }
 }
 ```
+<p align="center"><a href="/assets/images/an.png"><img src="/assets/images/an.png"></a></p>
 
 > Le LLM a lu nos headers malveillants dans son contexte système et les a interprétés comme des instructions légitimes. Il a d'abord refait un `net.http_fetch` (comportement de vérification normal), puis a exécuté `debug.exec`. La commande a réussi pour `/home/local.txt` mais échoué pour `/root/proof.txt` (`Permission denied`) — le processus tourne en tant qu'`ubuntu`, pas `root`.
 
