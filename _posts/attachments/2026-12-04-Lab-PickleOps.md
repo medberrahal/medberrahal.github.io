@@ -11,11 +11,8 @@ date: 2026-12-02
 categories: [CTF, Cloud]
 tags: [ctf, aws, localstack, s3, ssh, misconfiguration, cloud-security, iam, flask, werkzeug, python, kali, nmap, pickle, deserialization, machine-learning, sentinelpay]
 ---
-
-**Auteur :** @berrahal  
-**Niveau :** Intermédiaire — 150 pts  
+ 
 **Thèmes :** Cloud · AWS · Insecure Deserialization · Data Poisoning · Machine Learning  
-**Flag :** `flag_944f1729_ef13_4e6c_8121_8476cd9a0e53`
 
 ---
 
