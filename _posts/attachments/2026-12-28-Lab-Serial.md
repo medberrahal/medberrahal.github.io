@@ -108,7 +108,7 @@ nmap → Apache identifié sur le port 8080
 
 ------------------------------------------------------------------------
 
-## 3. Phase 1 --- Reconnaissance réseau
+## 3. Phase 1 - Reconnaissance réseau
 
 ### 3.1 Scan de la cible
 
@@ -138,7 +138,7 @@ se poursuit donc au niveau HTTP.
 
 ------------------------------------------------------------------------
 
-## 4. Phase 2 --- Découverte du dépôt Git exposé
+## 4. Phase 2 - Découverte du dépôt Git exposé
 
 ### 4.1 Vérification de `.git/HEAD`
 
@@ -187,7 +187,7 @@ l'application.
 
 ------------------------------------------------------------------------
 
-## 5. Phase 3 --- Analyse du mécanisme de session PHP
+## 5. Phase 3 - Analyse du mécanisme de session PHP
 
 L'analyse du code source a révélé une fonction de restauration de
 session utilisant `base64_decode()` et `unserialize()`.
@@ -237,7 +237,7 @@ de fournir un objet indiquant un rôle administrateur.
 
 ------------------------------------------------------------------------
 
-## 6. Phase 4 --- Falsification du cookie `talenthub_session`
+## 6. Phase 4 - Falsification du cookie `talenthub_session`
 
 ### 6.1 Création du script `forge.php`
 
@@ -315,7 +315,7 @@ valeur compatible avec le format du cookie attendu.
 
 ------------------------------------------------------------------------
 
-## 7. Phase 5 --- Vérification du contournement d'authentification
+## 7. Phase 5 - Vérification du contournement d'authentification
 
 ### 7.1 Accès au tableau de bord
 
@@ -348,7 +348,7 @@ administrateurs, notamment la gestion des modèles de messages.
 
 ------------------------------------------------------------------------
 
-## 8. Phase 6 --- Exploration de la gestion des modèles
+## 8. Phase 6 - Exploration de la gestion des modèles
 
 ### 8.1 Consultation de la page de gestion
 
@@ -413,7 +413,7 @@ confiance à la valeur envoyée par le client.
 
 ------------------------------------------------------------------------
 
-## 9. Phase 7 --- Identification de la désérialisation non sécurisée
+## 9. Phase 7 - Identification de la désérialisation non sécurisée
 
 ### 9.1 Traitement du formulaire dans `handleEditTemplate()`
 
@@ -492,7 +492,7 @@ magiques comme `__wakeup()`.
 
 ------------------------------------------------------------------------
 
-## 10. Phase 8 --- Analyse de la chaîne de méthodes magiques
+## 10. Phase 8 - Analyse de la chaîne de méthodes magiques
 
 L'analyse du code source a mis en évidence trois classes importantes :
 `MessageTemplate`, `RenderedMessage` et `SystemExecutor`.
@@ -580,7 +580,7 @@ peut déclencher une fonction sensible pendant la désérialisation.
 
 ------------------------------------------------------------------------
 
-## 11. Phase 9 --- Construction du payload de test
+## 11. Phase 9 - Construction du payload de test
 
 ### 11.1 Création de `payload.php`
 
@@ -635,7 +635,7 @@ sert à vérifier l'exécution côté serveur.
 
 ------------------------------------------------------------------------
 
-## 12. Phase 10 --- Injection du payload et confirmation de la RCE
+## 12. Phase 10 - Injection du payload et confirmation de la RCE
 
 ### 12.1 Envoi du payload
 
@@ -695,7 +695,7 @@ La RCE (Remote Code Execution) est donc confirmée.
 
 ------------------------------------------------------------------------
 
-## 13. Phase 11 --- Récupération du flag
+## 13. Phase 11 - Récupération du flag
 
 ### 13.1 Modification de la commande
 
