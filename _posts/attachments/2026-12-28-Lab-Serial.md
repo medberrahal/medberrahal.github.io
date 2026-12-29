@@ -29,7 +29,7 @@ toc_label: Table of Contents
 
 
 
-**Testeur :** Mohammed (hitotsu)\
+**Testeur :** berrahal Mohammed 
 **Cible :** `176.16.43.8:8080` --- TalentHub Pro / Sec-Dojo\
 **Objectif :** Identifier les faiblesses de l'application, obtenir un
 accès administrateur, exploiter la désérialisation PHP et récupérer le
@@ -95,34 +95,16 @@ nmap → Apache identifié sur le port 8080
 
 ## 2. Méthodologie et outils utilisés
 
-  -----------------------------------------------------------------------
-  Outil / technique                   Usage dans ce test
-  ----------------------------------- -----------------------------------
-  `nmap`                              Identification des ports et
-                                      services exposés
-
-  `curl`                              Consultation des pages,
-                                      récupération des fichiers et envoi
-                                      des requêtes HTTP
-
-  `grep`                              Recherche de valeurs dans le code
-                                      source et les réponses HTML
-
-  `base64`                            Décodage des données sérialisées du
-                                      formulaire
-
-  `php`                               Génération locale des objets PHP
-                                      sérialisés
-
-  `sed`                               Modification de la commande
-                                      intégrée au payload
-
-  `unserialize()` / `serialize()`     Analyse et reproduction du
-                                      mécanisme de session et du payload
-
-  `nano`                              Création et modification des
-                                      scripts PHP
-  -----------------------------------------------------------------------
+| Outil / technique | Usage dans ce test |
+| :--- | :--- |
+| `nmap` | Identification des ports et services exposés |
+| `curl` | Consultation des pages, récupération des fichiers et envoi des requêtes HTTP |
+| `grep` | Recherche de valeurs dans le code source et les réponses HTML |
+| `base64` | Décodage des données sérialisées du formulaire |
+| `php` | Génération locale des objets PHP sérialisés |
+| `sed` | Modification de la commande intégrée au payload |
+| `unserialize()` / `serialize()` | Analyse et reproduction du mécanisme de session et du payload |
+| `nano` | Création et modification des scripts PHP |
 
 ------------------------------------------------------------------------
 
@@ -143,6 +125,7 @@ nmap -sC -sV -p- --min-rate 2000 176.16.43.8 -oN serial_scan.txt
 22/tcp   open  ssh      OpenSSH 8.9p1 Ubuntu
 8080/tcp open  http     Apache httpd 2.4.52 (Ubuntu)
 ```
+<p align="center"><a href="/assets/images/Serial1.png"><img src="/assets/images/Serial1.png"></a></p>
 
 Le scan révèle deux services principaux :
 
@@ -793,6 +776,7 @@ grep -inE 'flag|www-data|permission denied|no such file|secdojo' result.html
 ``` text
 35:        </style></head><body><div class='container'><div class='header'><h1>📝 Edit Message Template</h1><a href='?action=manage_templates' class='btn btn-primary'>← Back to Templates</a></div>flag_65d27006_1212_4397_9a88_5ba806727757
 ```
+<p align="center"><a href="/assets/images/Serial2.png"><img src="/assets/images/Serial2.png"></a></p>
 
 ### 🏁 Flag final
 
@@ -807,44 +791,19 @@ Le flag est affiché dans la réponse HTML après l'exécution de
 
 ## 14. Tableau récapitulatif des étapes
 
-  ------------------------------------------------------------------------
-  Phase                   Action                   Résultat
-  ----------------------- ------------------------ -----------------------
-  1                       Scan Nmap                Apache identifié sur le
-                                                   port 8080
-
-  2                       Analyse de `.git`        Informations du dépôt
-                                                   et code source
-                                                   accessibles
-
-  3                       Analyse de               Désérialisation du
-                          `restoreUserSession()`   cookie identifiée
-
-  4                       Création de `forge.php`  Cookie administrateur
-                                                   généré
-
-  5                       Accès au dashboard       Contournement
-                                                   d'authentification
-                                                   confirmé
-
-  6                       Analyse des templates    Champ `serialized_data`
-                                                   identifié
-
-  7                       Analyse de               Désérialisation non
-                          `showEditTemplate()`     sécurisée confirmée
-
-  8                       Analyse des classes PHP  Chaîne `__wakeup()` →
-                                                   `__get()` identifiée
-
-  9                       Création de              Objet PHP sérialisé
-                          `payload.php`            construit
-
-  10                      Injection du payload     Commande `id` exécutée
-
-  11                      Lecture de               Flag récupéré
-                          `/home/local.txt`        
-  ------------------------------------------------------------------------
-
+| Phase | Action | Résultat |
+| :---: | :--- | :--- |
+| 1 | Scan Nmap | Apache identifié sur le port 8080 |
+| 2 | Analyse de `.git` | Informations du dépôt et code source accessibles |
+| 3 | Analyse de `restoreUserSession()` | Désérialisation du cookie identifiée |
+| 4 | Création de `forge.php` | Cookie administrateur généré |
+| 5 | Accès au dashboard | Contournement d'authentification confirmé |
+| 6 | Analyse des templates | Champ `serialized_data` identifié |
+| 7 | Analyse de `showEditTemplate()` | Désérialisation non sécurisée confirmée |
+| 8 | Analyse des classes PHP | Chaîne `__wakeup()` → `__get()` identifiée |
+| 9 | Création de `payload.php` | Objet PHP sérialisé construit |
+| 10 | Injection du payload | Commande `id` exécutée |
+| 11 | Lecture de `/home/local.txt` | Flag récupéré |
 ------------------------------------------------------------------------
 
 ## 15. Analyse des vulnérabilités
