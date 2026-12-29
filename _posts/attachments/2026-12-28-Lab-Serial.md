@@ -804,7 +804,7 @@ Le flag est affiché dans la réponse HTML après l'exécution de
 | 9 | Création de `payload.php` | Objet PHP sérialisé construit |
 | 10 | Injection du payload | Commande `id` exécutée |
 | 11 | Lecture de `/home/local.txt` | Flag récupéré |
-------------------------------------------------------------------------
+
 
 ## 15. Analyse des vulnérabilités
 
